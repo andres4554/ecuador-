@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecuador - Tierra de Maravillas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#006633',
+                        secondary: '#FFCC00',
+                        dark: '#003366',
+                        light: '#F9F9F9'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 102, 51, 0.7)), url('https://images.unsplash.com/photo-1538771653047-9541314e7875?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card {
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .danza-item {
+            transition: all 0.4s ease;
+        }
+
+        .danza-item:hover {
+            transform: scale(1.05);
+        }
+
+        .cultura-tag {
+            transition: all 0.3s ease;
+        }
+
+        .cultura-tag:hover {
+            background-color: #006633;
+            color: white;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .animacion-flotar {
+            animation: flotar 6s ease-in-out infinite;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animacion-aparecer {
+            animation: aparecer 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-light font-sans text-gray-800">
+
+    <!-- Navegación -->
+    <nav class="bg-primary text-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold animacion-flotar">
+                <i class="fa fa-globe mr-2"></i> ECUADOR
+            </h1>
+            <div class="flex gap-5 flex-wrap text-sm md:text-base">
+                <a href="#inicio" class="hover:text-secondary transition-colors duration-300">Inicio</a>
+                <a href="#lugares" class="hover:text-secondary transition-colors duration-300">Lugares Turísticos</a>
+                <a href="#gastronomia" class="hover:text-secondary transition-colors duration-300">Gastronomía</a>
+                <a href="#musica" class="hover:text-secondary transition-colors duration-300">Música y Danza</a>
+                <a href="#cultura" class="hover:text-secondary transition-colors duration-300">Cultura</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección de Inicio -->
+    <section id="inicio" class="hero-bg min-h-screen flex items-center justify-center text-white py-20 px-4">
+        <div class="container mx-auto text-center">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6 opacity-0" id="titulo-principal">Ecuador: Donde la Naturaleza y la Cultura se Encuentran</h2>
+            <p class="text-xl md:text-2xl max-w-3xl mx-auto opacity-0" id="descripcion-principal">
+                Un país pequeño pero lleno de diversidad: desde las Islas Galápagos hasta la Amazonía, pasando por los Andes y sus costas. Descubre sus paisajes, sabores, tradiciones y gente.
+            </p>
+        </div>
+    </section>
+
+    <!-- Lugares Turísticos -->
+    <section id="lugares" class="py-16 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark">
+                <i class="fa fa-map-marker mr-3 text-secondary"></i> Lugares Turísticos Imperdibles
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Galápagos -->
+                <div class="card bg-light rounded-xl overflow-hidden shadow-lg">
+                    <img src="Islas Galápagos.jpg" alt="Islas Galápagos" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-primary">Islas Galápagos</h3>
+                        <p class="mb-4">Patrimonio de la Humanidad y Reserva de la Biosfera. Famosa por su fauna única en el mundo, considerada el laboratorio natural de la evolución.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Estación Científica Charles Darwin</li>
+                            <li><i class="fa fa-check text-secondary"></i> Avistamiento de especies endémicas</li>
+                            <li><i class="fa fa-check text-secondary"></i> Buceo y snorkel en aguas cristalinas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Quito -->
+                <div class="card bg-light rounded-xl overflow-hidden shadow-lg">
+                    <img src="Quito.jpg" alt="Quito" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-primary">Quito</h3>
+                        <p class="mb-4">Capital del país, una de las ciudades coloniales mejor conservadas de América del Sur, ubicada cerca del ecuador del planeta.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Centro Histórico Patrimonio de la Humanidad</li>
+                            <li><i class="fa fa-check text-secondary"></i> El Panecillo y Basílica del Voto Nacional</li>
+                            <li><i class="fa fa-check text-secondary"></i> Teleférico con vista a volcanes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Amazonía -->
+                <div class="card bg-light rounded-xl overflow-hidden shadow-lg">
+                    <img src="Amazonía Ecuatoriana.jpg" alt="Amazonía Ecuatoriana" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-primary">Amazonía</h3>
+                        <p class="mb-4">La selva más grande del mundo, hogar de miles de especies de plantas y animales, y de comunidades indígenas que conservan sus tradiciones.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Recorridos por ríos y bosques</li>
+                            <li><i class="fa fa-check text-secondary"></i> Convivencia con pueblos originarios</li>
+                            <li><i class="fa fa-check text-secondary"></i> Observación de flora y fauna exótica</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Costa - Playas -->
+                <div class="card bg-light rounded-xl overflow-hidden shadow-lg">
+                    <img src="playas de ecuador.webp" alt="Playas del Ecuador" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-primary">Costa y Playas</h3>
+                        <p class="mb-4">Litorales con hermosas playas, clima cálido y paisajes paradisíacos. Destacan lugares como Montañita, Salinas y Puerto López.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Surf y deportes acuáticos</li>
+                            <li><i class="fa fa-check text-secondary"></i> Avistamiento de ballenas</li>
+                            <li><i class="fa fa-check text-secondary"></i> Paisajes costeros únicos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Sierra - Baños -->
+                <div class="card bg-light rounded-xl overflow-hidden shadow-lg">
+                    <img src="Baños de Agua Santa.jpg" alt="Baños de Agua Santa" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-primary">Baños de Agua Santa</h3>
+                        <p class="mb-4">Conocida como la "Puerta del Edén", famosa por sus paisajes, cascadas y actividades de aventura, ubicada en plena cordillera de los Andes.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Puenting y ciclismo de montaña</li>
+                            <li><i class="fa fa-check text-secondary"></i> Cascadas y aguas termales</li>
+                            <li><i class="fa fa-check text-secondary"></i> Vistas al volcán Tungurahua</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Cuenca -->
+                <div class="card bg-light rounded-xl overflow-hidden shadow-lg">
+                    <img src="Cuenca.jpg" alt="Cuenca" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-primary">Cuenca</h3>
+                        <p class="mb-4">Ciudad colonial declarada Patrimonio Cultural de la Humanidad, con calles empedradas, arquitectura histórica y una gran riqueza cultural.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Centro Histórico</li>
+                            <li><i class="fa fa-check text-secondary"></i> Parques y plazas tradicionales</li>
+                            <li><i class="fa fa-check text-secondary"></i> Artesanías y tradiciones</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gastronomía -->
+    <section id="gastronomia" class="py-16 px-4 bg-light">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark">
+                <i class="fa fa-cutlery mr-3 text-secondary"></i> Gastronomía Típica
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card bg-white rounded-xl p-6 shadow-lg text-center">
+                    <i class="fa fa-leaf text-5xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Ceviche</h3>
+                    <p class="text-sm">Plato emblemático de la costa, preparado con pescado fresco, limón, cebolla, ají y hierbas aromáticas.</p>
+                </div>
+
+                <div class="card bg-white rounded-xl p-6 shadow-lg text-center">
+                    <i class="fa fa-fire text-5xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Hornado</h3>
+                    <p class="text-sm">Carne de cerdo asada lentamente, servida con papas, maíz, aguacate y ensaladas. Es tradición en fiestas y reuniones.</p>
+                </div>
+
+                <div class="card bg-white rounded-xl p-6 shadow-lg text-center">
+                    <i class="fa fa-coffee text-5xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Locro</h3>
+                    <p class="text-sm">Sopa espesa de papa, queso, aguacate y maíz, típica de la sierra, ideal para días fríos.</p>
+                </div>
+
+                <div class="card bg-white rounded-xl p-6 shadow-lg text-center">
+                    <i class="fa fa-heart text-5xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Encebollado</h3>
+                    <p class="text-sm">Sopa de pescado con yuca y cebolla, un plato tradicional de la costa muy nutritivo y sabroso.</p>
+                </div>
+
+                <div class="card bg-white rounded-xl p-6 shadow-lg text-center">
+                    <i class="fa fa-cake-o text-5xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Helado de Paila</h3>
+                    <p class="text-sm">Postre artesanal hecho a base de frutas naturales, con una textura suave y sabores únicos como lulo, mora o maracuyá.</p>
+                </div>
+
+                <div class="card bg-white rounded-xl p-6 shadow-lg text-center">
+                    <i class="fa fa-glass text-5xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Canelazo</h3>
+                    <p class="text-sm">Bebida caliente hecha de aguapanela, canela, clavo y aguardiente, muy popular en la sierra durante el invierno.</p>
+                </div>
+<h4 class="text-xl font-bold mb-3 text-dark">Baños de Agua Santa</h4>
+                        <p class="text-gray-700 mb-4">Conocida como la "Puerta del Edén", famosa por sus paisajes, cascadas, aguas termales y actividades de aventura en medio de la cordillera de los Andes.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Cascada el Pailón del Diablo</li>
+                            <li><i class="fa fa-check text-secondary"></i> Deportes de aventura</li>
+                            <li><i class="fa fa-check text-secondary"></i> Vistas al volcán Tungurahua</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Región 3: Costa -->
+            <h3 class="text-2xl md:text-3xl font-bold mb-8 text-primary desplazamiento-suave">🏖️ Región Costa</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="card bg-light rounded-2xl overflow-hidden shadow-lg desplazamiento-suave">
+                    <img src="Playas del Ecuador.jpg" alt="Playas del Ecuador" class="w-full h-64 object-cover imagen-galeria">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-3 text-dark">Playas Paradisíacas</h4>
+                        <p class="text-gray-700 mb-4">Litorales con arena dorada, aguas cálidas y climas agradables. Destacan lugares como Montañita, Salinas, Puerto López y Atacames, ideales para el descanso y la diversión.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Surf y deportes acuáticos</li>
+                            <li><i class="fa fa-check text-secondary"></i> Avistamiento de ballenas</li>
+                            <li><i class="fa fa-check text-secondary"></i> Pueblos costeros con encanto</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card bg-light rounded-2xl overflow-hidden shadow-lg desplazamiento-suave">
+                    <img src="Guayaquil.jpg" alt="Guayaquil" class="w-full h-64 object-cover imagen-galeria">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-3 text-dark">Guayaquil</h4>
+                        <p class="text-gray-700 mb-4">La ciudad más grande y puerto principal del país, un centro económico y cultural con una gran vida urbana, parques, museos y una gastronomía de renombre.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Malecón 2000</li>
+                            <li><i class="fa fa-check text-secondary"></i> Cerro Santa Ana</li>
+                            <li><i class="fa fa-check text-secondary"></i> Museo del Cacao</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card bg-light rounded-2xl overflow-hidden shadow-lg desplazamiento-suave">
+                    <img src="Pueblos de la Costa.jpg" alt="Pueblos de la Costa" class="w-full h-64 object-cover imagen-galeria">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-3 text-dark">Cultura Costeña</h4>
+                        <p class="text-gray-700 mb-4">Espacios donde se vive la alegría, la música y las tradiciones, con una mezcla de influencias indígenas, mestizas y afrodescendientes que dan una identidad única.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Artesanías típicas</li>
+                            <li><i class="fa fa-check text-secondary"></i> Fiestas populares</li>
+                            <li><i class="fa fa-check text-secondary"></i> Gastronomía marina</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Región 4: Amazonía -->
+            <h3 class="text-2xl md:text-3xl font-bold mb-8 text-primary desplazamiento-suave">🌿 Región Amazonía</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card bg-light rounded-2xl overflow-hidden shadow-lg desplazamiento-suave">
+                    <img src="Selva Amazónica.jpg" alt="Selva Amazónica" class="w-full h-64 object-cover imagen-galeria">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-3 text-dark">Naturaleza Exuberante</h4>
+                        <p class="text-gray-700 mb-4">La cuenca amazónica ecuatoriana es una de las zonas con mayor biodiversidad del planeta, con millones de especies de plantas, animales y insectos que habitan en sus bosques.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Ríos caudalosos y cristalinos</li>
+                            <li><i class="fa fa-check text-secondary"></i> Flora y fauna única</li>
+                            <li><i class="fa fa-check text-secondary"></i> Reservas naturales</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card bg-light rounded-2xl overflow-hidden shadow-lg desplazamiento-suave">
+                    <img src="Pueblos Indígenas.jpg" alt="Pueblos Indígenas" class="w-full h-64 object-cover imagen-galeria">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-3 text-dark">Comunidades Originarias</h4>
+                        <p class="text-gray-700 mb-4">Hogar de numerosas nacionalidades indígenas que han conservado sus idiomas, creencias, costumbres y formas de vida durante miles de años, en armonía con la naturaleza.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Convivencia cultural</li>
+                            <li><i class="fa fa-check text-secondary"></i> Conocimiento ancestral</li>
+                            <li><i class="fa fa-check text-secondary"></i> Artesanías y tradiciones</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card bg-light rounded-2xl overflow-hidden shadow-lg desplazamiento-suave">
+                    <img src="Aventura en la Selva.webp" alt="Aventura en la Selva" class="w-full h-64 object-cover imagen-galeria">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-3 text-dark">Experiencias Únicas</h4>
+                        <p class="text-gray-700 mb-4">Actividades como recorridos por ríos, caminatas por senderos, observación de vida silvestre y convivencia con comunidades locales, creando recuerdos inolvidables.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li><i class="fa fa-check text-secondary"></i> Turismo de naturaleza</li>
+                            <li><i class="fa fa-check text-secondary"></i> Turismo cultural</li>
+                            <li><i class="fa fa-check text-secondary"></i> Educación ambiental</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Gastronomía -->
+    <section id="gastronomia" class="py-20 px-4 bg-light">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-5xl font-display font-bold text-center mb-4 text-dark desplazamiento-suave">
+                <i class="fa fa-cutlery mr-3 text-secondary icono-efecto"></i> Gastronomía Típica
+            </h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-16 text-lg desplazamiento-suave">
+                Sabores que cuentan historias, ingredientes naturales y recetas transmitidas de generación en generación, con una mezcla de influencias de todas las regiones del país.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Platos de la Costa -->
+                <div class="card bg-white rounded-2xl p-6 shadow-lg text-center desplazamiento-suave">
+                    <i class="fa fa-fish text-6xl text-primary mb-4 icono-efecto"></i>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Ceviche</h3>
+                    <p class="text-gray-700 mb-3">Pescado fresco cocinado con limón, cebolla, ají, cilantro y sal. Es el plato más representativo de la costa, refrescante y lleno de sabor.</p>
+                    <span class="inline-block bg-secondary/20 text-dark px-3 py-1 rounded-full text-sm font-medium">Costa</span>
+                </div>
+
+                <div class="card bg-white rounded-2xl p-6 shadow-lg text-center desplazamiento-suave">
+                    <i class="fa fa-fire text-6xl text-primary mb-4 icono-efecto"></i>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Encebollado</h3>
+                    <p class="text-gray-700 mb-3">Sopa espesa de pescado, yuca y cebolla encurtida. Un plato nutritivo y delicioso, tradicional de las zonas costeras.</p>
+                    <span class="inline-block bg-secondary/20 text-dark px-3 py-1 rounded-full text-sm font-medium">Costa</span>
+                </div>
+
+                <!-- Platos de la Sierra -->
+                <div class="card bg-white rounded-2xl p-6 shadow-lg text-center desplazamiento-suave">
+                    <i class="fa fa-bowl text-6xl text-primary mb-4 icono-efecto"></i>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Locro</h3>
+                    <p class="text-gray-700 mb-3">Sopa de papa, queso, aguacate y maíz. Ideal para días fríos, es un plato reconfortante muy querido por todos los ecuatorianos.</p>
+                    <span class="inline-block bg-secondary/20 text-dark px-3 py-1 rounded-full text-sm font-medium">Sierra</span>
+                </div>
+
+                <div class="card bg-white rounded-2xl p-6 shadow-lg text-center desplazamiento-suave">
+                    <i class="fa fa-meat text-6xl text-primary mb-4 icono-efecto"></i>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Hornado</h3>
+                    <p class="text-gray-700 mb-3">Carne de cerdo asada lentamente al fuego de leña, servida con papas, maíz, aguacate y ensaladas. Es el plato estrella de las fiestas y reuniones familiares.</p>
+                    <span class="inline-block bg-secondary/20 text-dark px-3 py-1 rounded-full text-sm font-medium">Sierra</span>
+                </div>
+
+                <div class="card bg-white rounded-2xl p-6 shadow-lg text-center desplazamiento-suave">
+                    <i class="fa fa-soup text-6xl text-primary mb-4 icono-efecto"></i>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Fritada</h3>
+                    <p class="text-gray-700 mb-3">Carne de cerdo frita en su propia grasa, acompañada de mote, cebolla curtida y ají. Un plato contundente y muy sabroso.</p>
+                    <span class="inline-block bg-secondary/20 text-dark px-3 py-1 rounded-full text-sm font-medium">Sierra</span>
+                </div>
+
+                <!-- Platos de la Amazonía -->
+                <div class="card bg-white rounded-2xl p-6 shadow-lg text-center desplazamiento-suave">
+                    <i class="fa fa-leaf text-6xl text-primary mb-4 icono-efecto"></i>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Tacuacho</h3>
+                    <p class="text-gray-700 mb-3">Plato elaborado con plátano verde machacado y asado, relleno de carne de cerdo o pollo. Es un plato tradicional de la región amazónica.</p>
+                    <span class="inline-block bg-secondary/20 text-dark px-3 py-1 rounded-full text-sm font-medium">Amazonía</span>
+                </div>
+
+                <!-- Bebidas y Postres -->
+                <div class="card bg-white rounded-2xl p-6 shadow-lg text-center desplazamiento-suave">
+                    <i class="fa fa-glass text-6xl text-primary mb-4 icono-efecto"></i>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Canelazo</h3>
+                    <p class="text-gray-700 mb-3">Bebida caliente hecha de aguapanela, canela, clavo de olor y aguardiente. Muy popular en la sierra, ideal para las noches frías.</p>
+                    <span class="inline-block bg-secondary/20 text-dark px-3 py-1 rounded-full text-sm font-medium">Sierra</span>
+                </div>
+
+                <div class="card bg-white rounded-2xl p-6 shadow-lg text-center desplazamiento-suave">
+                    <i class="fa fa-cake-o text-6xl text-primary mb-4 icono-efecto"></i>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Helado de Paila</h3>
+                    <p class="text-gray-700 mb-3">Postre artesanal hecho a base de frutas naturales, cocinado y batido en recipientes de cobre. Sabores únicos como lulo, mora, maracuyá y guayaba.</p>
+                    <span class="inline-block bg-secondary/20 text-dark px-3 py-1 rounded-full text-sm font-medium">Todo el país</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Música y Danza -->
+    <section id="musica" class="py-20 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-5xl font-display font-bold text-center mb-4 text-dark desplazamiento-suave">
+                <i class="fa fa-music mr-3 text-secondary icono-efecto"></i> 
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-center mb-4 text-dark desplazamiento-suave">
+                <i class="fa fa-music mr-3 text-secondary icono-efecto"></i> Música y Danza
+            </h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-16 text-lg desplazamiento-suave">
+                El alma del país se expresa a través de ritmos, melodías y movimientos que han sido transmitidos durante siglos, reflejando la identidad y el sentimiento de cada región.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Música -->
+                <div class="card bg-light rounded-2xl p-8 shadow-lg desplazamiento-suave">
+                    <h3 class="text-2xl font-bold mb-6 text-primary text-center">🎶 Géneros Musicales</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="danza-card bg-white p-5 rounded-xl shadow-md">
+                            <h4 class="font-bold text-dark text-lg mb-2">Albazo</h4>
+                            <p class="text-gray-700">Ritmo tradicional de la sierra, de origen indígena, con melodías suaves y letras que hablan de amor, naturaleza y vida cotidiana. Se acompaña con instrumentos como la flauta de caña y el tambor.</p>
+                        </div>
+
+                        <div class="danza-card bg-white p-5 rounded-xl shadow-md">
+                            <h4 class="font-bold text-dark text-lg mb-2">Pasillo</h4>
+                            <p class="text-gray-700">El género más representativo del país, considerado patrimonio cultural. Es una mezcla de ritmos europeos e indígenas, interpretado principalmente con guitarra y mandolina. Existen pasillos tristes, alegres y de amor.</p>
+                        </div>
+
+                        <div class="danza-card bg-white p-5 rounded-xl shadow-md">
+                            <h4 class="font-bold text-dark text-lg mb-2">Marinera</h4>
+                            <p class="text-gray-700">Ritmo típico de la costa, con influencia española y afrodescendiente. Se caracteriza por sus movimientos elegantes y letras que cuentan historias de la vida en el mar y las costumbres locales.</p>
+                        </div>
+
+                        <div class="danza-card bg-white p-5 rounded-xl shadow-md">
+                            <h4 class="font-bold text-dark text-lg mb-2">Sanjuanito</h4>
+                            <p class="text-gray-700">Música festiva y alegre, muy común en las fiestas populares. Se baila en grupo y su ritmo rápido invita a la alegría y la convivencia.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danza -->
+                <div class="card bg-light rounded-2xl p-8 shadow-lg desplazamiento-suave">
+                    <h3 class="text-2xl font-bold mb-6 text-primary text-center">💃 Danzas Típicas</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="danza-card bg-white p-5 rounded-xl shadow-md">
+                            <h4 class="font-bold text-dark text-lg mb-2">Danza de los Diablos</h4>
+                            <p class="text-gray-700">Una de las danzas más famosas y coloridas del país, originaria de la sierra. Representa el conflicto entre el bien y el mal, con trajes elaborados, máscaras de diablo y movimientos enérgicos.</p>
+                        </div>
+
+                        <div class="danza-card bg-white p-5 rounded-xl shadow-md">
+                            <h4 class="font-bold text-dark text-lg mb-2">Danza del Tsáchila</h4>
+                            <p class="text-gray-700">Tradición de la nacionalidad Tsáchila, conocida como "gente del color". La danza representa su historia, su relación con la naturaleza y sus creencias, con trajes únicos y adornos tradicionales.</p>
+                        </div>
+
+                        <div class="danza-card bg-white p-5 rounded-xl shadow-md">
+                            <h4 class="font-bold text-dark text-lg mb-2">Danza de la Negrita</h4>
+                            <p class="text-gray-700">Danza de origen afrodescendiente, llena de ritmo y sentimiento. Representa la devoción y la alegría, con movimientos que expresan la cultura y la historia de las comunidades costeras.</p>
+                        </div>
+
+                        <div class="danza-card bg-white p-5 rounded-xl shadow-md">
+                            <h4 class="font-bold text-dark text-lg mb-2">Sanjuanero</h4>
+                            <p class="text-gray-700">Baile festivo en el que participan muchas personas al mismo tiempo, con pasos sencillos pero llenos de alegría. Se baila en las fiestas patronales y reuniones comunitarias.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instrumentos -->
+                <div class="card bg-light rounded-2xl p-8 shadow-lg desplazamiento-suave">
+                    <h3 class="text-2xl font-bold mb-6 text-primary text-center">🎵 Instrumentos Tradicionales</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+                            <i class="fa fa-music text-4xl text-primary mb-3 icono-efecto"></i>
+                            <h4 class="font-bold mb-1">Quena</h4>
+                            <p class="text-sm text-gray-700">Flauta de caña, de origen ancestral, muy usada en la sierra.</p>
+                        </div>
+
+                        <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+                            <i class="fa fa-music text-4xl text-primary mb-3 icono-efecto"></i>
+                            <h4 class="font-bold mb-1">Rondador</h4>
+                            <p class="text-sm text-gray-700">Flauta de tubos paralelos, que produce sonidos armónicos.</p>
+                        </div>
+
+                        <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+                            <i class="fa fa-music text-4xl text-primary mb-3 icono-efecto"></i>
+                            <h4 class="font-bold mb-1">Guitarra</h4>
+                            <p class="text-sm text-gray-700">Instrumento principal para muchos géneros musicales.</p>
+                        </div>
+
+                        <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+                            <i class="fa fa-music text-4xl text-primary mb-3 icono-efecto"></i>
+                            <h4 class="font-bold mb-1">Tambor</h4>
+                            <p class="text-sm text-gray-700">Da el ritmo y la fuerza a las danzas y canciones.</p>
+                        </div>
+
+                        <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+                            <i class="fa fa-music text-4xl text-primary mb-3 icono-efecto"></i>
+                            <h4 class="font-bold mb-1">Mandolina</h4>
+                            <p class="text-sm text-gray-700">Característica de los pasillos y música de salón.</p>
+                        </div>
+
+                        <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+                            <i class="fa fa-music text-4xl text-primary mb-3 icono-efecto"></i>
+                            <h4 class="font-bold mb-1">Cajarón</h4>
+                            <p class="text-sm text-gray-700">Instrumento de percusión de origen afrodescendiente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Cultura e Historia -->
+    <section id="cultura" class="py-20 px-4 bg-light">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-5xl font-display font-bold text-center mb-4 text-dark desplazamiento-suave">
+                <i class="fa fa-university mr-3 text-secondary icono-efecto"></i> Cultura e Historia
+            </h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-16 text-lg desplazamiento-suave">
+                Una historia milenaria que comienza con las culturas indígenas, pasa por la época de los pueblos prehispánicos, la conquista y la colonia, hasta llegar a la actualidad con una mezcla de tradiciones y modernidad.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="desplazamiento-suave">
+                    <h3 class="text-2xl font-bold mb-6 text-primary">🏺 Orígenes y Culturas Ancestrales</h3>
+                    <p class="text-gray-700 mb-4">Antes de la llegada de los españoles, el territorio estaba habitado por numerosas culturas con grandes desarrollos en agricultura, arquitectura, arte y organización social. Destacan:</p>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="cultura-tag bg-white p-4 rounded-xl shadow-sm">
+                            <h4 class="font-bold text-dark mb-1">Cultura Caranqui</h4>
+                            <p class="text-gray-700 text-sm">Habitaban la región de Imbabura, se destacaron por su resistencia ante la expansión incaica y sus conocimientos agrícolas.</p>
+                        </div>
+
+                        <div class="cultura-tag bg-white p-4 rounded-xl shadow-sm">
+                            <h4 class="font-bold text-dark mb-1">Cultura Cañari</h4>
+                            <p class="text-gray-700 text-sm">Ubicados en la región de Azuay y Cañar, eran grandes constructores, artistas y comerciantes. Tenían una organización social muy avanzada.</p>
+                        </div>
+
+                        <div class="cultura-tag bg-white p-4 rounded-xl shadow-sm">
+                            <h4 class="font-bold text-dark mb-1">Cultura Moche y Valdivia</h4>
+                            <p class="text-gray-700 text-sm">Culturas de la costa con más de 5.000 años de antigüedad, famosas por su cerámica decorada, sus obras de arte y sus sistemas de riego.</p>
+                        </div>
+
+                        <div class="cultura-tag bg-white p-4 rounded-xl shadow-sm">
+                            <h4 class="font-bold text-dark mb-1">Cultura Shuar</h4>
+                            <p class="text-gray-700 text-sm">Pueblo de la Amazonía, con una identidad propia, conocimientos profundos de la selva y una organización comunitaria fuerte.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="desplazamiento-suave">
+                    <h3 class="text-2xl font-bold mb-6 text-primary">📜 Época Colonial y Independencia</h3>
+                    <p class="text-gray-700 mb-4">Llegada de los españoles en el siglo XVI, que trajeron nuevas costumbres, religión y formas de vida. Con el paso del tiempo se creó una nueva identidad mestiza que mezclaba elementos de ambas culturas.</p>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="cultura-tag bg-white p-4 rounded-xl shadow-sm">
+                            <h4 class="font-bold text-dark mb-1">La Independencia</h4>
+                            <p class="text-gray-700 text-sm">El 10 de agosto de 1809 se declaró la independencia, un hecho histórico que marcó el inicio de la vida republicana. Este día se celebra como la fecha patria más importante del país.</p>
+                        </div>
+
+                        <div class="cultura-tag bg-white p-4 rounded-xl shadow-sm">
+                            <h4 class="font-bold text-dark mb-1">Arte y Arquitectura</h4>
+                            <p class="text-gray-700 text-sm">Se desarrolló un estilo propio llamado "arte quiteño", reconocido mundialmente por su belleza y técnica. Destacan las iglesias, catedrales y construcciones históricas que aún se conservan.</p>
+                        </div>
+
+                        <div class="cultura-tag bg-white p-4 rounded-xl shadow-sm">
+                            <h4 class="font-bold text-dark mb-1">Artesanías</h4>
+                            <p class="text-gray-700 text-sm">La tradición artesanal se mantiene viva hasta hoy: tejidos en lana, cerámica, tallados en madera, joyas de plata y oro, y obras de arte que representan la historia y la cultura del país.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Tradiciones y Fiestas -->
+    <section id="tradiciones" class="py-20 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-5xl font-display font-bold text-center mb-4 text-dark desplazamiento-suave">
+                <i class="fa fa-calendar mr-3 text-secondary icono-efecto"></i> Tradiciones y Fiestas
+            </h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-16 text-lg desplazamiento-suave">
+                A lo largo del año se celebran cientos de fiestas en todo el país, cada una con su propia historia, rituales, comida y alegría, que muestran la diversidad y el espíritu festivo de los ecuatorianos.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card bg-light rounded-2xl overflow-hidden shadow-lg desplazamiento-suave">
+                    <img src="Fiesta de la Mama Negra.jpg" alt="Fiesta de la Mama Negra" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-dark">Fiesta de la Mama Negra</h3>
+                        <p class="text-gray-700 mb-3">Se celebra en Latacunga, provincia de Cotopaxi. Es una mezcla de tradiciones indígenas, españolas y afrodescendientes, con desfiles, danzas, música y coloridos trajes. Se celebra en septiembre y octubre.</p>
+                        <span class="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">Sierra</span>
+                    </div>
+                </div>
+
+                <div class="card bg-light rounded-2xl overflow-hidden shadow-lg desplazamiento-suave">
+                    <img src="Carnaval.jpeg" alt="Carnaval" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-dark">Carnaval</h3>
+                        <p class="text-gray-700 mb-3">Se celebra en febrero o marzo en todo el país. Es una época de alegría, juegos de agua y espuma, desfiles y reuniones familiares. Cada región tiene sus propias formas de celebrar, con comidas típicas y tradiciones especiales.</p>
+                        <span class="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">Todo el país</span>
+                    </div>
+                </div>
+
+                <div class="card bg-light rounded-2xl overflow-hidden shadow-lg desplazamiento-suave">
+                    <img src="Fiesta de San Juan.jpg" alt="Fiesta de San Juan" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-dark">Fiesta de San Juan</h3>
+                        <p class="text-gray-700 mb-3">Tradición muy arraigada en la sierra, especialmente en las provincias de Imbabura y Pichincha. Se celebra el 24 de junio, con rituales de purificación, reuniones familiares, música, danza y comidas tradicionales como el canelazo y la colada morada.</p>
+                        <span class="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">Sierra</span>
+                    </div>
+                </div>
+
+                <div class="card bg-light rounded-2xl overflow-hidden shadow-lg desplazamiento-suave">
+                    <img src="Semana Santa.jpg" alt="Semana Santa" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-dark">Semana Santa</h3>
+                        <p class="text-gray-700 mb-3">Una de las celebraciones más importantes de la religión católica. Se realizan procesiones, actos religiosos y tradiciones que combinan la fe con elementos culturales propios. Destacan las ceremonias en Quito, Cuenca y otras ciudades coloniales.</p>
+                        <span class="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">Todo el país</span>
+                    </div>
+                </div>
+
+                <div class="card bg-light rounded-2xl overflow-hidden shadow-lg desplazamiento-suave">
+                    <img src="Fiesta de la Virgen del Quinche.jpg" alt="Fiesta de la Virgen del Quinche" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-dark">Fiesta de la Virgen del Quinche</h3>
+                        <p class="text-gray-700 mb-3">La celebración religiosa más importante del país, que reúne a miles de personas cada año. Incluye procesiones, peregrinaciones, música, danza y una gran convivencia entre los fieles, demostrando la fe y la devoción del pueblo ecuatoriano.</p>
+                        <span class="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">Sierra</span>
+                    </div>
+                </div>
+
+                <div class="card bg-light rounded-2xl overflow-hidden shadow-lg desplazamiento-suave">
+                    <img src="Fiestas de Fin de Año.jpg" alt="Fiestas de Fin de Año" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-dark">Fiestas de Fin de Año</h3>
+                        <p class="text-gray-700 mb-3">Celebraciones que marcan el cierre de un ciclo y el inicio de otro. Se realizan actividades culturales, espectáculos, fuegos artificiales y reuniones familiares, con tradiciones propias para atraer prosperidad y buenas energías para el nuevo año.</p>
+                        <span class="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">Todo el país</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Naturaleza y Biodiversidad -->
+    <section class="py-20 px-4 bg-light">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-5xl font-display font-bold text-center mb-4 text-dark desplazamiento-suave">
+                <i class="fa fa-leaf mr-3 text-secondary icono-efecto"></i> Naturaleza y Biodiversidad
+            </h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-16 text-lg desplazamiento-suave">
+                Ecuador es uno de los países con mayor biodiversidad por kilómetro cuadrado en el mundo. Su ubicación geográfica y sus variados ecosistemas permiten que convivan miles de especies de plantas y animales únicas en el planeta.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="card bg-white rounded-2xl p-8 shadow-lg text-center desplazamiento-suave">
+                    <i class="fa fa-pagelines text-6xl text-primary mb-6 icono-efecto"></i>
+                    <h3 class="text-xl font-bold mb-3 text-dark">Plantas</h3>
+                    <p class="text-gray-700">Se estima que existen más de 18.000 especies de plantas, muchas de ellas endémicas. Destacan los bosques nublados, los bosques secos, las zonas de páramo y la gran variedad de cultivos tradicionales como la papa, el maíz y el café.</p>
+                </div>
+
+                <div class="card bg-white rounded-2xl p-8 shadow-lg text-center desplazamiento-suave">
+                    <i class="fa fa-paw text-6xl text-primary mb-6 icono-efecto"></i>
+                    <h3 class="text-xl font-bold mb-3 text-dark">Fauna</h3>
+                    <p class="text-gray-700">Más de 1.600 especies de aves, 400 especies de mamíferos, 350 especies de reptiles y 350 de anfibios. Entre las especies más famosas están el cóndor andino, el jaguar, el oso de anteojos, el delfín de río y las tortugas gigantes de Galápagos.</p>
+                </div>
+
+                <div class="card bg-white rounded-2xl p-8 shadow-lg text-center desplazamiento-suave">
+                    <i class="fa fa-water text-6xl text-primary mb-6 icono-efecto"></i>
+                    <h3 class="text-xl font-bold mb-3 text-dark">Ecosistemas</h3>
+                    <p class="text-gray-700">Cuenta con 11 zonas de vida diferentes, desde las zonas glaciares en las cumbres de los volcanes hasta los arrecifes de coral en el océano. Cada ecosistema tiene sus propias características y formas de vida adaptadas a él.</p>
+                </div>
+
+                <div class="card bg-white rounded-2xl p-8 shadow-lg text-center desplazamiento-suave">
+                    <i class="fa fa-heartbeat text-6xl text-primary mb-6 icono-efecto"></i>
+                    <h3 class="text-xl font-bold mb-3 text-dark">Conservación</h3>
+                    <p class="text-gray-700">Existen numerosas áreas protegidas, parques nacionales y reservas que buscan preservar la naturaleza y garantizar que las futuras generaciones puedan disfrutar de la riqueza natural que tiene el país.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Datos Interesantes -->
+    <section class="py-20 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-5xl font-display font-bold text-center mb-12 text-dark desplazamiento-suave">
+                <i class="fa fa-info-circle mr-3 text-secondary icono-efecto"></i> Datos Interesantes
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="desplazamiento-suave text-center p-8 bg-light rounded-2xl shadow-lg">
+                    <div class="w-20 h-20 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl font-bold text-dark">0°</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">En el ecuador</h3>
+                    <p class="text-gray-700">El país se encuentra justo sobre la línea ecuatorial, por eso su nombre. Aquí el día y la noche tienen casi la misma duración durante todo el año.</p>
+                </div>
+
+                <div class="desplazamiento-suave text-center p-8 bg-light rounded-2xl shadow-lg">
+                    <div class="w-20 h-20 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-mountain text-3xl text-dark"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">Volcanes</h3>
+                    <p class="text-gray-700">Tiene más de 2.000 volcanes, de los cuales más de 50 están activos. Es uno de los países con mayor actividad volcánica del mundo.</p>
+                </div>
+
+                <div class="desplazamiento-suave text-center p-8 bg-light rounded-2xl shadow-lg">
+                    <div class="w-20 h-20 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-map text-3xl text-dark"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">Pequeño pero diverso</h3>
+                    <p class="text-gray-700">Aunque es uno de los países más pequeños de Sudamérica, tiene cuatro regiones naturales completamente diferentes y una variedad cultural única.</p>
+                </div>
+
+                <div class="desplazamiento-suave text-center p-8 bg-light rounded-2xl shadow-lg">
+                    <div class="w-20 h-20 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-users text-3xl text-dark"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">Población</h3>
+                    <p class="text-gray-700">Una población cálida, amable y acogedora, formada por mestizos, indígenas, afrodescendientes, blancos y otras culturas que conviven en armonía.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer class="bg-dark text-white py-12 px-4">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-secondary">ECUADOR</h3>
+                    <p class="text-gray-300 mb-4">
+                        Un país lleno de magia, historia, sabores y belleza natural. Un lugar donde cada rincón tiene una historia que contar y una experiencia que vivir.
+                    </p>
+                    <div class="flex gap-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary flex items-center justify-center hover:bg-secondary transition-colors duration-300 icono-efecto">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary flex items-center justify-center hover:bg-secondary transition-colors duration-300 icono-efecto">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary flex items-center justify-center hover:bg-secondary transition-colors duration-300 icono-efecto">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary flex items-center justify-center hover:bg-secondary transition-colors duration-300 icono-efecto">
+                            <i class="fa fa-youtube-play"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-secondary">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center"><i class="fa fa-angle-right mr-2"></i> Inicio</a></li>
+                        <li><a href="#lugares" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center"><i class="fa fa-angle-right mr-2"></i> Lugares Turísticos</a></li>
+                        <li><a href="#gastronomia" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center"><i class="fa fa-angle-right mr-2"></i> Gastronomía</a></li>
+                        <li><a href="#musica" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center"><i class="fa fa-angle-right mr-2"></i> Música y Danza</a></li>
+                        <li><a href="#cultura" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center"><i class="fa fa-angle-right mr-2"></i> Cultura e Historia</a></li>
+                        <li><a href="#tradiciones" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center"><i class="fa fa-angle-right mr-2"></i> Tradiciones</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-secondary">Contáctanos</h4>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mr-3 mt-1"></i>
+                            <span>América del Sur - Ecuador</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3"></i>
+                            <span>info@ecuadorturismo.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3"></i>
+                            <span>+593 12 345 678</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-600 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2026 Ecuador - Tierra de Maravillas. Todos los derechos reservados A  MARIA QUIZHPI</p>
+                <p class="mt-2">Hecho con 💛 por el pueblo ecuatoriano</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Código para activar las animaciones y efectos -->
+    <script>
+        // Efecto de aparición al desplazarse
+        ScrollReveal().reveal('.desplazamiento-suave', {
+            delay: 200,
+            distance: '50px',
+            origin: 'bottom',
+            duration: 1000,
+            easing: 'ease-in-out',
+            interval: 150
+        });
+
+        // Efecto de aparición para el título y descripción de inicio
+        window.addEventListener('load', () => {
+            document.getElementById('titulo-principal').classList.add('animacion-aparecer');
+            document.getElementById('descripcion-principal').classList.add('animacion-aparecer');
+        });
+
+        // Efecto de cambio de color en la barra de navegación al hacer scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.barra-navegacion');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Efecto de latido para los iconos principales
+        const iconosLatido = document.querySelectorAll('.animacion-latido');
+        iconosLatido.forEach(icono => {
+            setInterval(() => {
+                icono.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    icono.style.transform = 'scale(1)';
+                }, 300);
+            }, 2000);
+        });
+    </script>
+
+</body>
+</html>        
